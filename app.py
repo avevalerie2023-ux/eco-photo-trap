@@ -14,7 +14,7 @@ app.py — веб-интерфейс системы мониторинга фа�
     streamlit run app.py
 
 Автор: Аверина В.О.
-Дата: 09 декабрь 2026
+Дата: 09 декабря 2026
 """
 
 import streamlit as st
@@ -31,10 +31,8 @@ from analyzer import (
     load_model,
     analyze_image,
     analyze_folder,
-    count_by_species,
     check_rare_species,
-    RARE_SPECIES,
-    ANIMAL_CLASSES
+    RARE_SPECIES
 )
 
 
@@ -76,10 +74,11 @@ st.markdown("""
 
 st.sidebar.header("⚙️ Настройки")
 
-# Кнопка загрузки модели
+# Инициализация сессии
 if "model" not in st.session_state:
     st.session_state.model = None
 
+# Кнопка загрузки модели
 if st.sidebar.button("🚀 Загрузить модель YOLOv8"):
     with st.spinner("Загрузка модели..."):
         st.session_state.model = load_model()
@@ -183,6 +182,7 @@ with tab1:
                 ax.set_title("Фото с рамками обнаружения")
                 ax.axis('off')
                 st.pyplot(fig)
+                plt.close(fig)
                 
                 # Проверка на редкие виды
                 rare = check_rare_species(detections)
@@ -304,6 +304,7 @@ with tab3:
                 )
             
             st.pyplot(fig)
+            plt.close(fig)
             
             st.markdown("""
             🔴 **Красные столбцы** — редкие виды (elephant, bear, zebra, giraffe)
@@ -327,6 +328,7 @@ with tab3:
             )
             ax.set_title("Доли видов в выборке")
             st.pyplot(fig)
+            plt.close(fig)
     
     else:
         st.info("Сначала проанализируйте папку во вкладке '📁 Анализ папки'")
@@ -341,7 +343,7 @@ st.markdown("""
 **Проект "Фотоохота"** — система мониторинга фауны через фотоловушки.
 
 Использует предобученную модель YOLOv8 от Ultralytics.
-Датасет: [Animal Image Dataset](https://www.kaggle.com/datasets) с Kaggle.
+Датасет: [Animal Image Dataset](https://www.kaggle.com/datasets/alessiocorrado99/animals10) с Kaggle.
 
 © 2026 Аверина В.О.
 """)
