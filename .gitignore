@@ -40,7 +40,6 @@ Thumbs.db
 # Проект
 data/raw/
 *.pt
-outputs/
 
 # Streamlit
 .streamlit/secrets.toml
